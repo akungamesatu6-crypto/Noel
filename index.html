@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOEL — Every light holds a wish | BNB Chain Christmas NFTs</title>
+<meta name="description" content="NOEL is a 2,222-piece Christmas NFT collection on BNB Chain. First mint FREE with a Binance Agent ID. Mint opens 10 Dec 2026, 13:00 UTC.">
+<link rel="icon" href="assets/noel-hero.jpg">
+<style>
+:root{
+  --bg:#0a1128; --bg2:#0e1738; --card:#131c3f; --card2:#18224d;
+  --gold:#f5c542; --gold2:#ffd97a; --snow:#f4f7ff; --muted:#9fb0d8;
+  --line:#26336b; --green:#7ee2a8; --red:#ff8f8f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--snow);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em}
+a{color:var(--gold2)}
+img{max-width:100%;display:block}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+/* preview banner */
+.preview-banner{position:sticky;top:0;z-index:60;background:#3a2a00;color:#ffe9a8;text-align:center;font-size:13px;padding:8px 12px;border-bottom:1px solid #6b5310}
+.preview-banner b{color:#fff}
+/* header */
+header.site{position:sticky;top:33px;z-index:50;background:rgba(10,17,40,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.logo{font-family:Georgia,serif;font-size:22px;font-weight:700;letter-spacing:.14em;color:var(--snow);text-decoration:none}
+.logo span{color:var(--gold)}
+nav.main{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{color:var(--muted);text-decoration:none;font-size:13px;padding:6px 8px;border-radius:8px}
+nav.main a:hover{color:var(--snow);background:var(--card)}
+.btn{display:inline-block;background:var(--gold);color:#231a00;font-weight:700;border:0;border-radius:999px;padding:11px 22px;font-size:15px;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn.small{padding:8px 16px;font-size:13px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn-block{display:block;width:100%}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero img.hero-img{width:100%;height:min(78vw,520px);object-fit:cover;object-position:center 30%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,17,40,0) 40%,rgba(10,17,40,.55) 72%,var(--bg) 100%)}
+.hero .copy{position:relative;margin-top:-150px;padding-bottom:8px}
+.hero h1{font-size:clamp(38px,9vw,64px);letter-spacing:.06em;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.hero h1 span{color:var(--gold)}
+.tagline{font-family:Georgia,serif;font-style:italic;font-size:clamp(17px,4.5vw,22px);color:var(--gold2);margin:.2em 0 .8em}
+.hero p.lede{max-width:620px;color:#dbe4ff}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--snow)}
+.pill b{color:var(--gold)}
+/* sections */
+section{padding:44px 0 8px}
+section h2{font-size:clamp(26px,6vw,34px);color:var(--snow)}
+section h2 span{color:var(--gold)}
+.sub{color:var(--muted);margin-top:-.2em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{color:var(--gold2);font-size:20px}
+/* status visual — snow globe */
+.status-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.status-grid{grid-template-columns:1.2fr .8fr}}
+.globe{background:radial-gradient(circle at 50% 30%,#1d2c63 0%,#0e1738 65%,#0a1128 100%);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center;position:relative;overflow:hidden}
+.globe::before{content:"❄ ❄ ❄";position:absolute;top:10px;left:0;right:0;letter-spacing:22px;color:rgba(244,247,255,.35);font-size:13px}
+.globe .big{font-family:Georgia,serif;font-size:44px;color:var(--gold);line-height:1;margin:.2em 0 0}
+.globe .lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.globe .row{display:flex;justify-content:center;gap:26px;margin-top:16px}
+.globe .row b{display:block;font-size:22px}
+.globe .row span{font-size:12px;color:var(--muted)}
+.countdown{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.countdown div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;min-width:64px;padding:8px 6px}
+.countdown b{display:block;font-size:24px;color:var(--snow)}
+.countdown span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.bar{height:12px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.note{font-size:13px;color:var(--muted)}
+.note b{color:var(--gold2)}
+/* steps */
+.steps{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step .n{font-family:Georgia,serif;font-size:28px;color:var(--gold)}
+.step h3{margin:.2em 0}
+/* gallery */
+.gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.g-card{flex:0 0 78%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+@media(min-width:640px){.g-card{flex-basis:47%}}
+.g-card img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.g-card .cap{padding:12px 14px}
+.g-card .cap b{display:block;font-size:16px}
+.g-card .cap span{font-size:13px;color:var(--muted)}
+.tier-tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 8px;margin-bottom:6px}
+/* rarity table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+td.num,th.num{text-align:right}
+tr.legend td{color:var(--gold2)}
+/* mint panel */
+.mint-panel{background:linear-gradient(180deg,#18224d,#101a3e);border:1px solid var(--gold);border-radius:20px;padding:22px}
+.price-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+@media(min-width:640px){.price-rows{grid-template-columns:repeat(3,1fr)}}
+.price-row{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.price-row b{display:block;color:var(--gold)}
+.price-row.free{border-color:var(--gold)}
+.prompt-box{background:#0a1128;border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:13.5px;white-space:pre-wrap;word-break:break-word;color:#dbe4ff;margin:10px 0}
+.checker{display:flex;gap:8px;margin:10px 0}
+.checker input{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--snow);padding:11px 12px;font-size:14px}
+.checker input::placeholder{color:var(--muted)}
+.result{font-size:14px;border-radius:10px;padding:10px 12px;margin-top:8px;display:none}
+.result.ok{display:block;background:#0d2b1a;border:1px solid #2c6b45;color:var(--green)}
+.result.no{display:block;background:#2b1414;border:1px solid #6b2c2c;color:var(--red)}
+.result.err{display:block;background:#2b2410;border:1px solid #6b5310;color:#ffe9a8}
+/* token / market */
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px}
+.kv div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv b{display:block;color:var(--gold);font-size:16px}
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;color:var(--snow)}
+details p{color:var(--muted);margin:.6em 0 0}
+/* contracts */
+.addr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
+.tbd{color:var(--gold2);font-weight:700}
+/* footer */
+footer{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 90px;text-align:center;color:var(--muted);font-size:14px}
+footer .share-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+/* floating mint button */
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:55;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:56;background:var(--card2);border:1px solid var(--gold);color:var(--snow);border-radius:12px;padding:10px 16px;font-size:14px;display:none;max-width:92vw;text-align:center}
+</style>
+</head>
+<body>
+<div class="preview-banner">🎄 <b>PREVIEW</b> — contracts not deployed yet. Mint opens <b>10 Dec 2026, 13:00 UTC</b>. Nothing on this page mints yet.</div>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top">NOEL<span>✦</span></a>
+    <nav class="main">
+      <a href="#gallery">Gallery</a>
+      <a href="#rarity">Rarity</a>
+      <a href="#mint">Mint</a>
+      <a href="#token">$NOEL</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="#mint" style="margin-left:8px">Mint</a>
+  </div>
+</header>
+
+<div id="top" class="hero">
+  <img class="hero-img" src="assets/noel-hero.jpg" alt="NOEL — a golden reindeer with glowing antlers in a snowy pine forest at night">
+  <div class="shade"></div>
+  <div class="wrap copy">
+    <h1>NOEL<span> ✦</span></h1>
+    <p class="tagline">Every light holds a wish.</p>
+    <p class="lede">A 2,222-piece Christmas collection on BNB Chain. A golden reindeer lights the forest — Snowflakes, Santas, Christmas Trees and one radiant Golden Noel hide among the pines. First mint is FREE for Binance Agent ID holders.</p>
+    <div class="pill-row">
+      <span class="pill"><b>2,222</b> supply</span>
+      <span class="pill"><b>#1 FREE</b> with Agent ID</span>
+      <span class="pill">Max <b>6 / wallet</b></span>
+      <span class="pill"><b>$NOEL</b> bonus</span>
+      <span class="pill">Mint opens <b>10 Dec 2026, 13:00 UTC</b></span>
+    </div>
+    <a class="btn" href="#mint">Mint with your agent ↓</a>
+    <a class="btn ghost" href="#gallery" style="margin-left:8px">See the collection</a>
+  </div>
+</div>
+
+<section id="status">
+  <div class="wrap">
+    <div class="status-grid">
+      <div class="globe">
+        <div class="lbl">Live status</div>
+        <div class="big" id="mintedBig">Preview</div>
+        <div class="note" id="mintedNote">Contracts not deployed yet — the counter below shows the <b>planned</b> supply, not a live count.</div>
+        <div class="bar"><i id="supplyBar"></i></div>
+        <div class="note"><b id="mintedText">0</b> / 2,222 minted · Paid: <b id="paidText">0</b></div>
+        <div class="row">
+          <div><b>2,222</b><span>supply</span></div>
+          <div><b>5</b><span>tiers</span></div>
+          <div><b>6</b><span>max / wallet</span></div>
+        </div>
+        <div class="countdown" id="countdown">
+          <div><b id="cdD">–</b><span>days</span></div>
+          <div><b id="cdH">–</b><span>hours</span></div>
+          <div><b id="cdM">–</b><span>mins</span></div>
+          <div><b id="cdS">–</b><span>secs</span></div>
+        </div>
+        <div class="note" style="margin-top:10px">Mint opens <b>10 Dec 2026, 13:00 UTC</b> (20:00 WIB)</div>
+      </div>
+      <div class="card">
+        <h3>Why NOEL?</h3>
+        <p>Christmas comes once a year — so does this collection. Every NOEL is sequential, Nº 001–2,222, minted in order. No reveal, no random draw: what you mint is the next light on the tree.</p>
+        <p>Paid mints earn <b style="color:var(--gold2)">120,000 $NOEL</b> each (max 600,000 per wallet). The first mint of every wallet is free — but only for wallets holding a Binance Agent ID.</p>
+        <p class="note">No promises of returns. NOEL is an art collectible, not an investment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works <span>✦</span></h2>
+    <p class="sub">No wallet button on this page — your AI agent mints for you.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Hold an Agent ID</h3><p>Minting needs a Binance Agentic Wallet with a SPACE ID Agent ID. Check any address below in the mint panel — the page reads the registry directly, no wallet connection needed.</p></div>
+      <div class="step"><div class="n">2</div><h3>Copy the prompt</h3><p>Copy the agent prompt from the mint panel and paste it to your agent. It carries the collection, the price ladder and the contract address (once deployed).</p></div>
+      <div class="step"><div class="n">3</div><h3>Your agent mints</h3><p>Your agent sends the mint transaction from your Agentic Wallet. The first mint per wallet is free; mints #2–#6 follow the ladder. Paid mints accrue $NOEL automatically.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2>The collection <span>✦</span></h2>
+    <p class="sub">Five characters, one snowy forest. Swipe through the tiers.</p>
+    <div class="gallery">
+      <div class="g-card"><img src="assets/common-snowflake.jpg" alt="Common Snowflake — a crystal snowflake spirit"><div class="cap"><span class="tier-tag">Common</span><b>Snowflake</b><span>1,111 pieces · Nº 001–1,111</span></div></div>
+      <div class="g-card"><img src="assets/noel-hero.jpg" alt="Uncommon Reindeer — the golden reindeer"><div class="cap"><span class="tier-tag">Uncommon</span><b>Reindeer</b><span>555 pieces · Nº 1,112–1,666</span></div></div>
+      <div class="g-card"><img src="assets/rare-santa.jpg" alt="Rare Santa — Santa with a sack of glowing gifts"><div class="cap"><span class="tier-tag">Rare</span><b>Santa</b><span>333 pieces · Nº 1,667–1,999</span></div></div>
+      <div class="g-card"><img src="assets/epic-christmas-tree.jpg" alt="Epic Christmas Tree — a giant tree with golden ornaments"><div class="cap"><span class="tier-tag">Epic</span><b>Christmas Tree</b><span>155 pieces · Nº 2,000–2,154</span></div></div>
+      <div class="g-card"><img src="assets/legendary-golden-noel.jpg" alt="Legendary Golden Noel — a radiant golden phoenix of light"><div class="cap"><span class="tier-tag">Legendary</span><b>Golden Noel</b><span>68 pieces · Nº 2,155–2,222</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="rarity">
+  <div class="wrap">
+    <h2>Rarity <span>✦</span></h2>
+    <p class="sub">Sequential IDs, Nº 001–2,222. Your mint is the next number in line — no random draw, no reveal.</p>
+    <div class="card" style="padding:8px 16px;overflow-x:auto">
+      <table>
+        <tr><th>Tier</th><th>Character</th><th class="num">IDs</th><th class="num">Count</th><th class="num">Share</th></tr>
+        <tr><td>Common</td><td>Snowflake</td><td class="num">1 – 1,111</td><td class="num">1,111</td><td class="num">50.0%</td></tr>
+        <tr><td>Uncommon</td><td>Reindeer</td><td class="num">1,112 – 1,666</td><td class="num">555</td><td class="num">25.0%</td></tr>
+        <tr><td>Rare</td><td>Santa</td><td class="num">1,667 – 1,999</td><td class="num">333</td><td class="num">15.0%</td></tr>
+        <tr><td>Epic</td><td>Christmas Tree</td><td class="num">2,000 – 2,154</td><td class="num">155</td><td class="num">7.0%</td></tr>
+        <tr class="legend"><td>Legendary</td><td>Golden Noel</td><td class="num">2,155 – 2,222</td><td class="num">68</td><td class="num">3.1%</td></tr>
+        <tr><td><b>Total</b></td><td></td><td class="num"><b>1 – 2,222</b></td><td class="num"><b>2,222</b></td><td class="num"><b>100%</b></td></tr>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">Rarity is fixed by token ID at mint time. Metadata is published for all 2,222 IDs before mint opens — nothing is hidden.</p>
+  </div>
+</section>
+
+<section id="special">
+  <div class="wrap">
+    <h2>Special <span>✦</span></h2>
+    <div class="card">
+      <h3>The Golden Noel — 68 lights</h3>
+      <p>The last 68 mints of the collection (Nº 2,155–2,222) are the <b style="color:var(--gold2)">Legendary Golden Noel</b>: a phoenix of pure golden light, the rarest character in the forest. Because IDs are sequential, the Golden Noels can only appear at the very end of the mint — the final stretch of the collection is the chase.</p>
+      <p>The hero of this page — the golden reindeer with glowing antlers — is the <b style="color:var(--gold2)">Uncommon Reindeer</b> (Nº 1,112–1,666). It lights the way through the middle of the collection.</p>
+      <p class="note">No extra mystery mechanics: no burns, no fuses, no hidden mints. The special thing here is the ending.</p>
+    </div>
+  </div>
+</section>
+
+<section id="mint">
+  <div class="wrap">
+    <div class="mint-panel">
+      <h2 style="margin-bottom:4px">Mint <span>✦</span></h2>
+      <p class="sub">Agent-only mint. No wallet connect button — your agent mints from your Binance Agentic Wallet.</p>
+      <div class="price-rows">
+        <div class="price-row free"><b>FREE</b>Mint #1 · Agent ID required</div>
+        <div class="price-row"><b>0.0005 BNB</b>Mint #2</div>
+        <div class="price-row"><b>0.001 BNB</b>Mint #3</div>
+        <div class="price-row"><b>0.002 BNB</b>Mint #4</div>
+        <div class="price-row"><b>0.003 BNB</b>Mint #5</div>
+        <div class="price-row"><b>0.005 BNB</b>Mint #6 · max / wallet</div>
+      </div>
+      <p class="note">Max 6 mints per wallet (1 free + 5 paid = max 0.0115 BNB). Paid mints accrue <b>120,000 $NOEL</b> each.</p>
+
+      <h3 style="color:var(--gold2);margin-top:20px">1 · Check an Agent ID</h3>
+      <p class="note">Paste any wallet address — the page checks the SPACE ID Agent ID registry on BNB Chain. No wallet connection needed.</p>
+      <div class="checker">
+        <input id="agentInput" type="text" placeholder="0x… wallet address" autocomplete="off" spellcheck="false">
+        <button class="btn small" id="checkBtn" type="button">Check</button>
+      </div>
+      <div class="result" id="checkResult"></div>
+
+      <h3 style="color:var(--gold2);margin-top:20px">2 · Copy the agent prompt</h3>
+      <p class="note">Send this to your agent. It mints from your Agentic Wallet and confirms the price on-chain before sending.</p>
+      <div class="prompt-box" id="agentPrompt">Mint a NOEL NFT for me on BNB Chain.
+Collection: NOEL — 2,222 supply, sequential IDs.
+Use my Binance Agentic Wallet (Agent ID required, EOA only).
+Price: mint #1 FREE, #2 0.0005 BNB, #3 0.001 BNB, #4 0.002 BNB, #5 0.003 BNB, #6 0.005 BNB. Max 6 per wallet.
+Paid mints accrue 120,000 $NOEL each.
+NFT contract: TBD — check https://noel-nft.vercel.app/ for the deployed address before minting.
+Confirm the contract address and the exact price on the page before sending the transaction.</div>
+      <button class="btn small" id="copyPromptBtn" type="button">Copy agent prompt</button>
+      <button class="btn ghost small" id="copyLinkBtn" type="button" style="margin-left:8px">Copy page link</button>
+
+      <h3 style="color:var(--gold2);margin-top:20px">3 · Mint</h3>
+      <button class="btn btn-block" id="mintBtn" type="button" disabled>Mint opens 10 Dec 2026, 13:00 UTC</button>
+      <p class="note" style="margin-top:8px">Status: <b id="mintStatus">Preview — contracts not deployed yet.</b></p>
+    </div>
+  </div>
+</section>
+
+<section id="token">
+  <div class="wrap">
+    <h2>$NOEL token <span>✦</span></h2>
+    <p class="sub">The bonus token of the collection. Paid mints accrue $NOEL automatically — no separate claim step.</p>
+    <div class="kv">
+      <div>Total supply<b>1,000,000,000 $NOEL</b></div>
+      <div>Bonus pool<b>540,000,000</b></div>
+      <div>Treasury<b>460,000,000</b></div>
+      <div>Per paid mint<b>120,000 $NOEL</b></div>
+      <div>Max per wallet<b>600,000 $NOEL</b></div>
+      <div>Token contract<b class="tbd">TBD — deploys with the collection</b></div>
+    </div>
+    <p class="note" style="margin-top:10px">$NOEL has no DEX pool and no price yet. It is a bonus token, not an investment. The bonus accrues only on paid mints; the free first mint accrues 0.</p>
+  </div>
+</section>
+
+<section id="market">
+  <div class="wrap">
+    <h2>Marketplace <span>✦</span></h2>
+    <div class="card">
+      <h3>Own escrow marketplace — 0% fee</h3>
+      <p>List a NOEL and it moves into escrow; a buyer pays the exact listing price and the NFT goes straight to them. The seller keeps <b style="color:var(--gold2)">95%</b>, and <b style="color:var(--gold2)">5% royalty</b> goes to the collection owner. No platform fee, no floor price.</p>
+      <p class="note">Marketplace contract: <span class="tbd">TBD — deploys with the collection.</span> Listings open after the mint opens and the first NOELs exist.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>FAQ <span>✦</span></h2>
+    <details><summary>Is the first mint really free?</summary><p>Yes — mint #1 per wallet is free, but only for wallets holding a Binance Agent ID. You still pay the BNB network gas for the transaction. Mints #2–#6 follow the ladder (0.0005 → 0.005 BNB).</p></details>
+    <details><summary>Do I need to connect a wallet here?</summary><p>No. There is no wallet button on this page by design. Your AI agent mints from your Binance Agentic Wallet — copy the agent prompt above and send it to your agent.</p></details>
+    <details><summary>When does mint open?</summary><p>10 December 2026, 13:00 UTC (20:00 WIB). This page is a preview until the contracts deploy; the countdown above counts down to that moment.</p></details>
+    <details><summary>Which NOEL will I get?</summary><p>The next sequential ID. IDs are minted in order (1, 2, 3, … 2,222), so the tier is decided by the ID range — no random draw, no reveal.</p></details>
+    <details><summary>How does the $NOEL bonus work?</summary><p>Each paid mint accrues 120,000 $NOEL to the minter automatically, up to 600,000 per wallet. The free first mint accrues 0. $NOEL has no market price yet.</p></details>
+    <details><summary>What are the royalties?</summary><p>5% on every sale — on the collection contract (ERC-2981) and on the marketplace. The royalty receiver is the collection owner.</p></details>
+  </div>
+</section>
+
+<section id="details">
+  <div class="wrap">
+    <h2>Details &amp; contracts <span>✦</span></h2>
+    <div class="card" style="padding:8px 16px;overflow-x:auto">
+      <table>
+        <tr><th>Item</th><th>Value</th></tr>
+        <tr><td>Chain</td><td>BNB Smart Chain (BEP-721)</td></tr>
+        <tr><td>Supply</td><td>2,222 · sequential IDs 1–2,222</td></tr>
+        <tr><td>Mint opens</td><td>10 Dec 2026, 13:00 UTC</td></tr>
+        <tr><td>Owner / treasury</td><td class="addr">0x7379CA652f68fd1daAc11b7b87bb6B222fD129fa</td></tr>
+        <tr><td>Agent ID registry</td><td class="addr">0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F</td></tr>
+        <tr><td>$NOEL token</td><td><span class="tbd">TBD — not deployed yet</span></td></tr>
+        <tr><td>NOEL NFT</td><td><span class="tbd">TBD — not deployed yet</span></td></tr>
+        <tr><td>Marketplace</td><td><span class="tbd">TBD — not deployed yet</span></td></tr>
+        <tr><td>Metadata base</td><td class="addr">https://noel-nft.vercel.app/metadata/</td></tr>
+        <tr><td>Source code</td><td><a href="https://github.com/akungamesatu6-crypto/Noel">github.com/akungamesatu6-crypto/Noel</a> (repository — created when the project is pushed)</td></tr>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">Contract addresses appear here only after deployment, and are verified on BscScan before mint opens. Never trust an address for NOEL that is not listed on this page.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="font-family:Georgia,serif;font-size:22px;color:var(--snow)">NOEL <span style="color:var(--gold)">✦</span></div>
+    <p>Every light holds a wish. · © 2026 NOEL · BNB Chain</p>
+    <div class="share-row">
+      <a class="btn ghost small" id="shareX" href="https://x.com/intent/tweet?text=NOEL%20%E2%9C%A6%20Every%20light%20holds%20a%20wish.%202%2C222%20Christmas%20NFTs%20on%20BNB%20Chain%20%E2%80%94%20first%20mint%20FREE%20with%20a%20Binance%20Agent%20ID.%20Mint%20opens%2010%20Dec%202026%2C%2013%3A00%20UTC.%20https%3A%2F%2Fnoel-nft.vercel.app%2F" target="_blank" rel="noopener">Share on X</a>
+      <a class="btn ghost small" href="https://x.com/NoelAgentNFT" target="_blank" rel="noopener">X: @NoelAgentNFT (planned)</a>
+      <button class="btn ghost small" id="copyLinkBtn2" type="button">Copy page link</button>
+    </div>
+    <p class="note">NOEL is an art collectible. Nothing here is financial advice or a promise of returns.</p>
+  </div>
+</footer>
+
+<a class="btn fab" href="#mint">🎄 Mint — 10 Dec, 13:00 UTC</a>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
