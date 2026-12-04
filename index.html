@@ -27,20 +27,36 @@ header.site{position:sticky;top:33px;z-index:50;background:rgba(10,17,40,.92);ba
 header.site .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
 .logo{font-family:Georgia,serif;font-size:22px;font-weight:700;letter-spacing:.14em;color:var(--snow);text-decoration:none}
 .logo span{color:var(--gold)}
-nav.main{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-nav.main a{color:var(--muted);text-decoration:none;font-size:13px;padding:6px 8px;border-radius:8px}
-nav.main a:hover{color:var(--snow);background:var(--card)}
+/* hamburger + slide-in menu (same pattern as VANDA) */
+.burger{background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--snow);font-size:21px;line-height:1;width:44px;height:44px;min-width:44px;cursor:pointer;flex:none}
+.navback{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70;display:none}
+.navback.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);background:var(--card);border-left:1px solid var(--line);z-index:80;padding:18px 14px;display:none;flex-direction:column;gap:2px;overflow-y:auto}
+.drawer.open{display:flex}
+.drawer .navhead{display:flex;align-items:center;justify-content:space-between;padding:2px 8px 12px}
+.drawer .navhead b{font-family:Georgia,serif;letter-spacing:.14em;font-size:19px}
+.navclose{background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--snow);font-size:18px;width:44px;height:44px;cursor:pointer;flex:none}
+.drawer a{color:var(--snow);text-decoration:none;font-weight:700;padding:13px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+.drawer a:hover{background:var(--card2)}
+.drawer a.sub{color:var(--muted);font-weight:600}
 .btn{display:inline-block;background:var(--gold);color:#231a00;font-weight:700;border:0;border-radius:999px;padding:11px 22px;font-size:15px;cursor:pointer;text-decoration:none;text-align:center}
 .btn:hover{background:var(--gold2)}
 .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
 .btn.small{padding:8px 16px;font-size:13px}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 .btn-block{display:block;width:100%}
+/* tidy: paired buttons sit side by side on desktop, stack full-width on phones */
+.hero .copy .btn.ghost{margin-left:8px}
+#copyLinkBtn{margin-left:8px}
+@media(max-width:520px){
+  .hero .copy .btn{display:block;width:100%;margin-left:0;margin-top:10px}
+  #copyPromptBtn,#copyLinkBtn{display:block;width:100%;margin-left:0;margin-top:10px}
+}
 /* hero */
 .hero{position:relative;overflow:hidden}
 .hero img.hero-img{width:100%;height:min(78vw,520px);object-fit:cover;object-position:center 30%}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,17,40,0) 40%,rgba(10,17,40,.55) 72%,var(--bg) 100%)}
-.hero .copy{position:relative;margin-top:-150px;padding-bottom:8px}
+.hero .copy{position:relative;margin-top:-150px;padding-bottom:84px}
 .hero h1{font-size:clamp(38px,9vw,64px);letter-spacing:.06em;text-shadow:0 2px 24px rgba(0,0,0,.6)}
 .hero h1 span{color:var(--gold)}
 .tagline{font-family:Georgia,serif;font-style:italic;font-size:clamp(17px,4.5vw,22px);color:var(--gold2);margin:.2em 0 .8em}
@@ -133,16 +149,24 @@ footer .share-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;ma
 <header class="site">
   <div class="wrap">
     <a class="logo" href="#top">NOEL<span>✦</span></a>
-    <nav class="main">
-      <a href="#gallery">Gallery</a>
-      <a href="#rarity">Rarity</a>
-      <a href="#mint">Mint</a>
-      <a href="#token">$NOEL</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn small" href="#mint" style="margin-left:8px">Mint</a>
+    <a class="btn small" href="#mint" style="margin-left:auto">Mint</a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav" style="margin-left:8px">&#9776;</button>
   </div>
 </header>
+<div class="navback" id="navBack"></div>
+<nav class="drawer" id="mainNav" aria-label="Site menu">
+  <div class="navhead"><b>NOEL ✦</b><button class="navclose" id="navClose" type="button" aria-label="Close menu">&#10005;</button></div>
+  <a href="#status">Live status</a>
+  <a href="#how">How it works</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#rarity">Rarity</a>
+  <a href="#special">Special</a>
+  <a href="#mint">Mint</a>
+  <a href="#token">$NOEL token</a>
+  <a href="#market">Marketplace</a>
+  <a href="#faq">FAQ</a>
+  <a href="#details" class="sub">Details &amp; contracts</a>
+</nav>
 
 <div id="top" class="hero">
   <img class="hero-img" src="assets/noel-hero.jpg" alt="NOEL — a golden reindeer with glowing antlers in a snowy pine forest at night">
@@ -159,7 +183,7 @@ footer .share-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;ma
       <span class="pill">Mint opens <b>10 Dec 2026, 13:00 UTC</b></span>
     </div>
     <a class="btn" href="#mint">Mint with your agent ↓</a>
-    <a class="btn ghost" href="#gallery" style="margin-left:8px">See the collection</a>
+    <a class="btn ghost" href="#gallery">See the collection</a>
   </div>
 </div>
 
@@ -285,7 +309,7 @@ Paid mints accrue 120,000 $NOEL each.
 NFT contract: TBD — check https://noel-nft.vercel.app/ for the deployed address before minting.
 Confirm the contract address and the exact price on the page before sending the transaction.</div>
       <button class="btn small" id="copyPromptBtn" type="button">Copy agent prompt</button>
-      <button class="btn ghost small" id="copyLinkBtn" type="button" style="margin-left:8px">Copy page link</button>
+      <button class="btn ghost small" id="copyLinkBtn" type="button">Copy page link</button>
 
       <h3 style="color:var(--gold2);margin-top:20px">3 · Mint</h3>
       <button class="btn btn-block" id="mintBtn" type="button" disabled>Mint opens 10 Dec 2026, 13:00 UTC</button>

@@ -158,6 +158,21 @@ function copyText(text, okMsg) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+  // ---- Hamburger menu (slide-in drawer, same pattern as VANDA) ----
+  var nav = $("mainNav"), back = $("navBack"), burger = $("burger"), navClose = $("navClose");
+  function setNav(open) {
+    if (nav) nav.classList.toggle("open", open);
+    if (back) back.classList.toggle("open", open);
+    if (burger) burger.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (burger) burger.addEventListener("click", function () { setNav(!nav.classList.contains("open")); });
+  if (navClose) navClose.addEventListener("click", function () { setNav(false); });
+  if (back) back.addEventListener("click", function () { setNav(false); });
+  document.querySelectorAll("#mainNav a").forEach(function (a) {
+    a.addEventListener("click", function () { setNav(false); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+
   tickCountdown();
   setInterval(tickCountdown, 1000);
   refreshLiveStats();
