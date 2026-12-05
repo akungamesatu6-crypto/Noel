@@ -8,11 +8,11 @@
 <link rel="icon" href="assets/noel-hero.jpg">
 <style>
 :root{
-  --bg:#0a1128; --bg2:#0e1738; --card:#131c3f; --card2:#18224d;
-  --gold:#f5c542; --gold2:#ffd97a; --snow:#f4f7ff; --muted:#9fb0d8;
-  --line:#26336b; --green:#7ee2a8; --red:#ff8f8f;
-  --pine:#0b2e1f; --pine2:#0e3b2a; --crimson:#e63946; --crimson2:#ff6b6b;
-  --ice:#7dd3fc; --amber:#ffb703; --violet:#a78bfa; --teal:#2dd4bf; --rose:#fb7185;
+  --bg:#ffffff; --bg2:#f4f6fb; --card:#ffffff; --card2:#f4f6fb;
+  --gold:#d9a400; --gold2:#966f00; --snow:#17203a; --muted:#5a6b8c;
+  --line:#dde3ef; --green:#1d7a4d; --red:#d92d20;
+  --pine:#0b2e1f; --pine2:#0e3b2a; --crimson:#e63946; --crimson2:#dc2626;
+  --ice:#0369a1; --amber:#b45309; --violet:#6d28d9; --teal:#0f766e; --rose:#be123c;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -25,7 +25,7 @@ img{max-width:100%;display:block}
 .preview-banner{position:sticky;top:0;z-index:60;background:#3a2a00;color:#ffe9a8;text-align:center;font-size:13px;padding:8px 12px;border-bottom:1px solid #6b5310}
 .preview-banner b{color:#fff}
 /* header */
-header.site{position:sticky;top:33px;z-index:50;background:rgba(10,17,40,.92);backdrop-filter:blur(6px);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#2dd4a8,#f5c542,#e63946) 1}
+header.site{position:sticky;top:33px;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#2dd4a8,#f5c542,#e63946) 1}
 header.site .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
 .logo{font-family:Georgia,serif;font-size:22px;font-weight:700;letter-spacing:.14em;color:var(--snow);text-decoration:none}
 .logo span{color:var(--gold)}
@@ -41,8 +41,12 @@ header.site .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padd
 .drawer a{color:var(--snow);text-decoration:none;font-weight:700;padding:13px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
 .drawer a:hover{background:var(--card2)}
 .drawer a.sub{color:var(--muted);font-weight:600}
+.drawer{color:#f4f7ff}
+.drawer a{color:#f4f7ff}
+.drawer a.sub{color:#9fb0d8}
+.navclose{color:#f4f7ff}
 .btn{display:inline-block;background:var(--gold);color:#231a00;font-weight:700;border:0;border-radius:999px;padding:11px 22px;font-size:15px;cursor:pointer;text-decoration:none;text-align:center}
-.btn:hover{background:var(--gold2)}
+.btn:hover{background:#eab308}
 .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
 .btn.small{padding:8px 16px;font-size:13px}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
@@ -63,6 +67,10 @@ header.site .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padd
 .hero h1 span{color:var(--gold)}
 .tagline{font-family:Georgia,serif;font-style:italic;font-size:clamp(17px,4.5vw,22px);color:var(--gold2);margin:.2em 0 .8em}
 .hero p.lede{max-width:620px;color:#dbe4ff}
+.hero h1{color:#fff}
+.hero h1 span{color:#f5c542}
+.hero .tagline{color:#ffd97a}
+.hero .btn.ghost{color:#ffd97a;border-color:#ffd97a}
 .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--snow)}
 .pill b{color:var(--gold)}
@@ -77,12 +85,18 @@ section h2 span{color:var(--gold)}
 #token h2 span{color:var(--teal)}
 #market h2 span{color:var(--ice)}
 #faq h2 span{color:var(--rose)}
+#how{background:#fffdf0}
+#gallery{background:#f2f9ff}
+#special{background:#faf5ff}
+#token{background:#f0fdfa}
+#faq{background:#fff8f1}
 .sub{color:var(--muted);margin-top:-.2em}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 14px rgba(23,32,58,.07)}
 .card h3{color:var(--gold2);font-size:20px}
-#special .card{background:linear-gradient(180deg,#241a4d,#171233);border-color:#5b4bc4}
+#special .card{background:linear-gradient(180deg,#241a4d,#171233);border-color:#5b4bc4;color:#eef0ff}
+#special .card .note{color:#c7cdea}
 #special .card h3{color:#d6c8ff}
-#status .card{background:linear-gradient(180deg,#33200f,#1d130a);border-color:rgba(245,197,66,.35)}
+#status .card{background:#fff8e7;border-color:rgba(217,164,0,.45)}
 /* status visual — snow globe */
 .status-grid{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:640px){.status-grid{grid-template-columns:1.2fr .8fr}}
@@ -99,12 +113,22 @@ section h2 span{color:var(--gold)}
 .countdown span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .bar{height:12px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:12px 0 6px}
 .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.globe{color:#f4f7ff}
+.globe .lbl,.globe .row span,.globe .note{color:#9fb0d8}
+.globe .big{color:#f5c542}
+.globe .note b{color:#ffd97a}
+.globe .row b{color:#fff}
+.globe .countdown div{background:#0a1128}
+.globe .countdown b{color:#fff}
+.globe .countdown span{color:#9fb0d8}
+.globe .bar{background:#0a1128;border-color:#26336b}
+.globe .bar i{background:linear-gradient(90deg,#f5c542,#ffd97a)}
 .note{font-size:13px;color:var(--muted)}
 .note b{color:var(--gold2)}
 /* steps */
 .steps{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:640px){.steps{grid-template-columns:repeat(3,1fr)}}
-.step{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:18px}
+.step{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:18px;box-shadow:0 2px 14px rgba(23,32,58,.07)}
 .step:nth-child(1){border-top-color:var(--gold)}
 .step:nth-child(2){border-top-color:var(--green)}
 .step:nth-child(3){border-top-color:var(--crimson2)}
@@ -114,7 +138,7 @@ section h2 span{color:var(--gold)}
 .step h3{margin:.2em 0}
 /* gallery */
 .gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}
-.g-card{flex:0 0 78%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.g-card{flex:0 0 78%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 14px rgba(23,32,58,.07)}
 @media(min-width:640px){.g-card{flex-basis:47%}}
 .g-card img{width:100%;aspect-ratio:1/1;object-fit:cover}
 .g-card .cap{padding:12px 14px}
@@ -126,11 +150,11 @@ section h2 span{color:var(--gold)}
 .tier-tag.t-rare{border-color:var(--crimson2);color:var(--crimson2)}
 .tier-tag.t-epic{border-color:var(--violet);color:var(--violet)}
 .tier-tag.t-legend{border-color:var(--gold2);color:var(--gold2);background:rgba(245,197,66,.12)}
-.g-card.t-common{border-color:rgba(125,211,252,.55)}
-.g-card.t-uncommon{border-color:rgba(245,197,66,.55)}
-.g-card.t-rare{border-color:rgba(255,107,107,.55)}
-.g-card.t-epic{border-color:rgba(167,139,250,.55)}
-.g-card.t-legend{border-color:rgba(255,217,122,.7)}
+.g-card.t-common{border-color:rgba(3,105,161,.55)}
+.g-card.t-uncommon{border-color:rgba(217,164,0,.6)}
+.g-card.t-rare{border-color:rgba(220,38,38,.55)}
+.g-card.t-epic{border-color:rgba(109,40,217,.55)}
+.g-card.t-legend{border-color:rgba(150,111,0,.65)}
 /* rarity table */
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
@@ -143,6 +167,15 @@ tr.r-rare td:first-child{color:var(--crimson2)}
 tr.r-epic td:first-child{color:var(--violet)}
 /* mint panel */
 .mint-panel{background:linear-gradient(180deg,#0e3b2a,#0a2a1e);border:1px solid var(--gold);border-radius:20px;padding:22px}
+#mint h2{color:#fff}
+#mint h2 span{color:#ffd97a}
+#mint .sub{color:#b8c4de}
+#mint .note{color:#b8c4de}
+#mint .note b{color:#ffd97a}
+#mint .btn.ghost{color:#ffd97a;border-color:#ffd97a}
+#mint .result.ok{color:#7ee2a8}
+#mint .result.no{color:#ff8f8f}
+#mint .result.err{color:#ffe9a8}
 .price-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
 @media(min-width:640px){.price-rows{grid-template-columns:repeat(3,1fr)}}
 .price-row{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
@@ -166,7 +199,7 @@ tr.r-epic td:first-child{color:var(--violet)}
 #market .card{border-color:rgba(45,212,191,.45)}
 #market .card h3{color:var(--teal)}
 /* faq */
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 10px rgba(23,32,58,.05)}
 summary{cursor:pointer;font-weight:700;color:var(--snow)}
 details p{color:var(--muted);margin:.6em 0 0}
 /* contracts */
@@ -306,8 +339,8 @@ footer .share-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;ma
     <h2>Special <span>✦</span></h2>
     <div class="card">
       <h3>The Golden Noel — 68 lights</h3>
-      <p>The last 68 mints of the collection (Nº 2,155–2,222) are the <b style="color:var(--gold2)">Legendary Golden Noel</b>: a phoenix of pure golden light, the rarest character in the forest. Because IDs are sequential, the Golden Noels can only appear at the very end of the mint — the final stretch of the collection is the chase.</p>
-      <p>The hero of this page — the golden reindeer with glowing antlers — is the <b style="color:var(--gold2)">Uncommon Reindeer</b> (Nº 1,112–1,666). It lights the way through the middle of the collection.</p>
+      <p>The last 68 mints of the collection (Nº 2,155–2,222) are the <b style="color:#ffd97a">Legendary Golden Noel</b>: a phoenix of pure golden light, the rarest character in the forest. Because IDs are sequential, the Golden Noels can only appear at the very end of the mint — the final stretch of the collection is the chase.</p>
+      <p>The hero of this page — the golden reindeer with glowing antlers — is the <b style="color:#ffd97a">Uncommon Reindeer</b> (Nº 1,112–1,666). It lights the way through the middle of the collection.</p>
       <p class="note">No extra mystery mechanics: no burns, no fuses, no hidden mints. The special thing here is the ending.</p>
     </div>
   </div>
@@ -328,7 +361,7 @@ footer .share-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;ma
       </div>
       <p class="note">Max 6 mints per wallet (1 free + 5 paid = max 0.0115 BNB). Paid mints accrue <b>120,000 $NOEL</b> each.</p>
 
-      <h3 style="color:var(--gold2);margin-top:20px">1 · Check an Agent ID</h3>
+      <h3 style="color:#ffd97a;margin-top:20px">1 · Check an Agent ID</h3>
       <p class="note">Paste any wallet address — the page checks the SPACE ID Agent ID registry on BNB Chain. No wallet connection needed.</p>
       <div class="checker">
         <input id="agentInput" type="text" placeholder="0x… wallet address" autocomplete="off" spellcheck="false">
@@ -336,7 +369,7 @@ footer .share-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;ma
       </div>
       <div class="result" id="checkResult"></div>
 
-      <h3 style="color:var(--gold2);margin-top:20px">2 · Copy the agent prompt</h3>
+      <h3 style="color:#ffd97a;margin-top:20px">2 · Copy the agent prompt</h3>
       <p class="note">Send this to your agent. It mints from your Agentic Wallet and confirms the price on-chain before sending.</p>
       <div class="prompt-box" id="agentPrompt">Mint a NOEL NFT for me on BNB Chain.
 Collection: NOEL — 2,222 supply, sequential IDs.
@@ -348,7 +381,7 @@ Confirm the contract address and the exact price on the page before sending the 
       <button class="btn small" id="copyPromptBtn" type="button">Copy agent prompt</button>
       <button class="btn ghost small" id="copyLinkBtn" type="button">Copy page link</button>
 
-      <h3 style="color:var(--gold2);margin-top:20px">3 · Mint</h3>
+      <h3 style="color:#ffd97a;margin-top:20px">3 · Mint</h3>
       <button class="btn btn-block" id="mintBtn" type="button" disabled>Mint opens 10 Dec 2026, 13:00 UTC</button>
       <p class="note" style="margin-top:8px">Status: <b id="mintStatus">Preview — contracts not deployed yet.</b></p>
     </div>
