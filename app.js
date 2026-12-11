@@ -1,13 +1,12 @@
 // NOEL mint page — app.js
-// Preview build: contract addresses are null until deployment. When the
-// contracts deploy, fill NFT_ADDRESS / TOKEN_ADDRESS / MARKET_ADDRESS and
-// the live counter + mint button activate. Nothing here invents a count.
+// LIVE build: contracts deployed 11 Dec 2026, mint open. The counter and
+// mint status read straight from the NFT contract; nothing invents a count.
 "use strict";
 
 var CONFIG = {
-  NFT_ADDRESS: null, // TBD — fills in at deploy
-  TOKEN_ADDRESS: null, // TBD — fills in at deploy
-  MARKET_ADDRESS: null, // TBD — fills in at deploy
+  NFT_ADDRESS: "0xA66C33cC6E82990ee4af397cd7c9543Dadf62797",
+  TOKEN_ADDRESS: "0xba2b7b7b25a71E1De4A9cF449C305BdE05773154",
+  MARKET_ADDRESS: "0x097b1381AC8E207E820C8285Ebd649151113d0f8",
   REGISTRY: "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F", // SPACE ID Agent ID registry
   MAX_SUPPLY: 2222,
   MINT_OPEN_TARGET: "2026-12-10T13:00:00Z", // 10 Dec 2026, 13:00 UTC
@@ -104,7 +103,7 @@ async function refreshLiveStats() {
       $("mintStatus").textContent = "Sold out — 2,222 / 2,222 minted.";
     } else {
       btn.disabled = true;
-      btn.textContent = "Mint opens 10 Dec 2026, 13:00 UTC";
+      btn.textContent = "Mint not open";
       $("mintStatus").textContent = "Mint not open yet.";
     }
   } catch (e) {
@@ -189,8 +188,6 @@ document.addEventListener("DOMContentLoaded", function () {
   $("copyLinkBtn").addEventListener("click", copyPageLink);
   $("copyLinkBtn2").addEventListener("click", copyPageLink);
   $("mintBtn").addEventListener("click", function () {
-    if (!CONFIG.NFT_ADDRESS) {
-      toast("Preview — contracts not deployed yet. Mint opens 10 Dec 2026, 13:00 UTC.");
-    }
+    copyText($("agentPrompt").textContent, "Agent prompt copied — paste it to your agent to mint.");
   });
 });

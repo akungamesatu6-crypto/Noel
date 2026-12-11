@@ -1,7 +1,7 @@
 # NOEL — Agent Skill
 
 Mint NOEL Christmas NFTs on BNB Chain with a Binance Agentic Wallet.
-Collection page: https://noel-nft.vercel.app/ (preview until contracts deploy).
+Collection page: https://noel-nft.vercel.app/ (LIVE — mint open since 11 Dec 2026).
 
 ## Collection
 
@@ -9,7 +9,7 @@ Collection page: https://noel-nft.vercel.app/ (preview until contracts deploy).
 - Tiers by ID: Common Snowflake 1–1,111 · Uncommon Reindeer 1,112–1,666 ·
   Rare Santa 1,667–1,999 · Epic Christmas Tree 2,000–2,154 ·
   Legendary Golden Noel 2,155–2,222.
-- Mint opens 10 Dec 2026, 13:00 UTC. No reveal — IDs mint in order.
+- Mint is OPEN (live since 11 Dec 2026). No reveal — IDs mint in order.
 
 ## Price ladder (per wallet)
 
@@ -32,11 +32,11 @@ each (max 600,000/wallet); the free mint accrues 0.
 - Caller must be an EOA (`msg.sender == tx.origin`) — contract callers revert.
 - Mint must be open (`mintOpen == true`).
 
-## Contracts (TBD until deployment — check the page for live addresses)
+## Contracts (deployed 11 Dec 2026 — verify on the page before minting)
 
-- $NOEL token: TBD
-- NOEL NFT: TBD
-- Marketplace (escrow, 0% fee, 5% royalty): TBD
+- $NOEL token: 0xba2b7b7b25a71E1De4A9cF449C305BdE05773154
+- NOEL NFT: 0xA66C33cC6E82990ee4af397cd7c9543Dadf62797
+- Marketplace (escrow, 0% fee, 5% royalty): 0x097b1381AC8E207E820C8285Ebd649151113d0f8
 
 ## How to mint (agent)
 

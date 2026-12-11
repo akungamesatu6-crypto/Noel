@@ -4,8 +4,9 @@ A 2,222-piece Christmas NFT collection on BNB Chain (BEP-721, sequential IDs).
 First mint FREE with a Binance Agent ID. Built from the complete 6-contract
 template (`~/workspace/complete-template/`).
 
-> **STATUS: PREVIEW — contracts NOT deployed, mint CLOSED.**
-> Planned mint open: **10 Dec 2026, 13:00 UTC** (20:00 WIB).
+> **STATUS: LIVE — contracts deployed 11 Dec 2026, mint OPEN.**
+> $NOEL token `0xba2b7b7b25a71E1De4A9cF449C305BdE05773154` · NOEL NFT `0xA66C33cC6E82990ee4af397cd7c9543Dadf62797` · Marketplace `0x097b1381AC8E207E820C8285Ebd649151113d0f8`.
+> Mint opened: **11 Dec 2026** (first mint FREE with Agent ID).
 > Nothing in this repo has been deployed to mainnet. Deploy needs the
 > owner's explicit "deploy" — never deploy from this preview state.
 
